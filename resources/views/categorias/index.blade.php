@@ -20,52 +20,42 @@
             </div>
         @endif
 
-        <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
-            <table class="w-full text-left text-sm">
-                <thead class="bg-zinc-100 dark:bg-zinc-900">
+        <table id="t-categorias" class="data-table display text-sm" width="100%">
+                <thead>
                     <tr>
-                        <th class="p-3">Nombre</th>
-                        <th class="p-3">Descripcion</th>
-                        <th class="p-3">Productos</th>
-                        <th class="p-3">Estado</th>
-                        <th class="p-3">Acciones</th>
+                        <th>Nombre</th>
+                        <th>Descripcion</th>
+                        <th>Productos</th>
+                        <th>Estado</th>
+                        <th class="no-exportar">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($categorias as $categoria)
-                        <tr class="border-t border-zinc-200 dark:border-zinc-700">
-                            <td class="p-3 font-medium">{{ $categoria->nombre_categoria }}</td>
-                            <td class="p-3">{{ $categoria->descripcion_categoria }}</td>
-                            <td class="p-3">{{ $categoria->productos_count }}</td>
-                            <td class="p-3">
+                    @foreach ($categorias as $categoria)
+                        <tr>
+                            <td class="font-medium">{{ $categoria->nombre_categoria }}</td>
+                            <td>{{ $categoria->descripcion_categoria }}</td>
+                            <td>{{ $categoria->productos_count }}</td>
+                            <td>
                                 <flux:badge size="sm" :color="$categoria->estado == 'Activo' ? 'green' : 'zinc'">
                                     {{ $categoria->estado }}
                                 </flux:badge>
                             </td>
-                            <td class="p-3">
+                            <td>
                                 <div class="flex gap-2">
-                                    <flux:button size="sm" icon="pencil-square" :href="route('categorias.edit', $categoria)">
-                                        Editar
-                                    </flux:button>
+                                    <flux:button size="sm" icon="pencil-square" :href="route('categorias.edit', $categoria)" title="Editar" />
 
                                     <form action="{{ route('categorias.destroy', $categoria) }}" method="POST"
                                           onsubmit="return confirm('¿Seguro que deseas eliminar esta categoria?')">
                                         @csrf
                                         @method('DELETE')
-                                        <flux:button size="sm" variant="danger" icon="trash" type="submit">
-                                            Eliminar
-                                        </flux:button>
+                                        <flux:button size="sm" variant="danger" icon="trash" type="submit" title="Eliminar" />
                                     </form>
                                 </div>
                             </td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="p-6 text-center text-zinc-500">No hay categorias registradas.</td>
-                        </tr>
-                    @endforelse
+                    @endforeach
                 </tbody>
             </table>
-        </div>
     </div>
 </x-layouts.app>

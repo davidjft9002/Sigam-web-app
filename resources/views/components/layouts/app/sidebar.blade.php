@@ -46,6 +46,17 @@
                     </div>
                 </flux:navlist.group>
 
+                <flux:navlist.group heading="Modulo de reportes" class="grid">
+                    <div x-data="{ abierto: {{ request()->routeIs('reportes.*') ? 'true' : 'false' }} }">
+                        <flux:navlist.item icon="chart-bar" x-on:click="abierto = ! abierto" :current="request()->routeIs('reportes.*')">Reportes e indicadores</flux:navlist.item>
+                        <div x-show="abierto" x-collapse class="ps-7">
+                            <flux:navlist.item icon="exclamation-triangle" :href="route('reportes.stock')" :current="request()->routeIs('reportes.stock')" wire:navigate>Stock minimo</flux:navlist.item>
+                            <flux:navlist.item icon="currency-dollar" :href="route('reportes.ventas')" :current="request()->routeIs('reportes.ventas')" wire:navigate>Ventas por categoria</flux:navlist.item>
+                            <flux:navlist.item icon="user-group" :href="route('reportes.operarios')" :current="request()->routeIs('reportes.operarios')" wire:navigate>Carga por operario</flux:navlist.item>
+                        </div>
+                    </div>
+                </flux:navlist.group>
+
                 <flux:navlist.group heading="Administracion" class="grid">
                     <flux:navlist.item icon="shield-check" href="#">Administracion de usuarios</flux:navlist.item>
                 </flux:navlist.group>

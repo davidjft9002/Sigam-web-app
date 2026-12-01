@@ -20,62 +20,48 @@
             </div>
         @endif
 
-        <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
-            <table class="w-full text-left text-sm">
-                <thead class="bg-zinc-100 dark:bg-zinc-900">
+        <table id="t-clientes" class="data-table display text-sm" width="100%">
+                <thead>
                     <tr>
-                        <th class="p-3">Cliente</th>
-                        <th class="p-3">Documento</th>
-                        <th class="p-3">Contacto</th>
-                        <th class="p-3">Tipo</th>
-                        <th class="p-3">Registro</th>
-                        <th class="p-3">Estado</th>
-                        <th class="p-3">Acciones</th>
+                        <th>Cliente</th>
+                        <th>Documento</th>
+                        <th>Telefono</th>
+                        <th>Correo</th>
+                        <th>Tipo</th>
+                        <th>Registro</th>
+                        <th>Estado</th>
+                        <th class="no-exportar">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($clientes as $cliente)
-                        <tr class="border-t border-zinc-200 dark:border-zinc-700">
-                            <td class="p-3">
-                                <div class="font-medium">{{ $cliente->persona->nombres }} {{ $cliente->persona->apellidos }}</div>
-                                <div class="text-xs text-zinc-500">{{ $cliente->persona->direccion }}</div>
-                            </td>
-                            <td class="p-3">{{ $cliente->persona->tipo_documento }} {{ $cliente->persona->numero_documento }}</td>
-                            <td class="p-3">
-                                <div>{{ $cliente->persona->telefono }}</div>
-                                <div class="text-xs text-zinc-500">{{ $cliente->persona->correo }}</div>
-                            </td>
-                            <td class="p-3">{{ $cliente->tipo_cliente }}</td>
-                            <td class="p-3">{{ $cliente->fecha_registro->format('d/m/Y') }}</td>
-                            <td class="p-3">
+                    @foreach ($clientes as $cliente)
+                        <tr>
+                            <td class="font-medium">{{ $cliente->persona->nombres }} {{ $cliente->persona->apellidos }}</td>
+                            <td>{{ $cliente->persona->tipo_documento }} {{ $cliente->persona->numero_documento }}</td>
+                            <td>{{ $cliente->persona->telefono }}</td>
+                            <td>{{ $cliente->persona->correo }}</td>
+                            <td>{{ $cliente->tipo_cliente }}</td>
+                            <td>{{ $cliente->fecha_registro->format('d/m/Y') }}</td>
+                            <td>
                                 <flux:badge size="sm" :color="$cliente->estado == 'Activo' ? 'green' : 'zinc'">
                                     {{ $cliente->estado }}
                                 </flux:badge>
                             </td>
-                            <td class="p-3">
+                            <td>
                                 <div class="flex gap-2">
-                                    <flux:button size="sm" icon="pencil-square" :href="route('clientes.edit', $cliente)">
-                                        Editar
-                                    </flux:button>
+                                    <flux:button size="sm" icon="pencil-square" :href="route('clientes.edit', $cliente)" title="Editar" />
 
                                     <form action="{{ route('clientes.destroy', $cliente) }}" method="POST"
                                           onsubmit="return confirm('¿Seguro que deseas eliminar este cliente?')">
                                         @csrf
                                         @method('DELETE')
-                                        <flux:button size="sm" variant="danger" icon="trash" type="submit">
-                                            Eliminar
-                                        </flux:button>
+                                        <flux:button size="sm" variant="danger" icon="trash" type="submit" title="Eliminar" />
                                     </form>
                                 </div>
                             </td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="p-6 text-center text-zinc-500">No hay clientes registrados.</td>
-                        </tr>
-                    @endforelse
+                    @endforeach
                 </tbody>
             </table>
-        </div>
     </div>
 </x-layouts.app>

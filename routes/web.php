@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\OrdenProduccionController;
+use App\Http\Controllers\ReporteController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
@@ -44,6 +45,10 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('actividades', ActividadController::class)
         ->parameters(['actividades' => 'actividad'])
         ->except(['show']);
+
+    Route::get('reportes/stock-minimo', [ReporteController::class, 'stockMinimo'])->name('reportes.stock');
+    Route::get('reportes/ventas-por-categoria', [ReporteController::class, 'ventasPorCategoria'])->name('reportes.ventas');
+    Route::get('reportes/carga-por-operario', [ReporteController::class, 'cargaPorOperario'])->name('reportes.operarios');
 });
 
 require __DIR__.'/auth.php';

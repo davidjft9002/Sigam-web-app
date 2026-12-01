@@ -20,53 +20,42 @@
             </div>
         @endif
 
-        <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
-            <table class="w-full text-left text-sm">
-                <thead class="bg-zinc-100 dark:bg-zinc-900">
+        <table id="t-actividades" class="data-table display text-sm" width="100%">
+                <thead>
                     <tr>
-                        <th class="p-3">Fecha</th>
-                        <th class="p-3">Orden</th>
-                        <th class="p-3">Actividad</th>
-                        <th class="p-3">Responsable</th>
-                        <th class="p-3">Observacion</th>
-                        <th class="p-3">Acciones</th>
+                        <th>Fecha</th>
+                        <th>Orden</th>
+                        <th>Estado de la orden</th>
+                        <th>Actividad</th>
+                        <th>Responsable</th>
+                        <th>Observacion</th>
+                        <th class="no-exportar">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($actividades as $actividad)
-                        <tr class="border-t border-zinc-200 dark:border-zinc-700">
-                            <td class="p-3">{{ $actividad->fecha_evento?->format('d/m/Y H:i') }}</td>
-                            <td class="p-3">
-                                #{{ $actividad->id_orden_produccion }}
-                                <span class="text-xs text-zinc-500">({{ $actividad->orden_produccion?->estado_orden }})</span>
-                            </td>
-                            <td class="p-3 font-medium">{{ $actividad->actividad }}</td>
-                            <td class="p-3">{{ $actividad->usuario?->nombre_usuario }}</td>
-                            <td class="p-3">{{ $actividad->observacion }}</td>
-                            <td class="p-3">
+                    @foreach ($actividades as $actividad)
+                        <tr>
+                            <td>{{ $actividad->fecha_evento?->format('d/m/Y H:i') }}</td>
+                            <td>#{{ $actividad->id_orden_produccion }}</td>
+                            <td>{{ $actividad->orden_produccion?->estado_orden }}</td>
+                            <td class="font-medium">{{ $actividad->actividad }}</td>
+                            <td>{{ $actividad->usuario?->nombre_usuario }}</td>
+                            <td>{{ $actividad->observacion }}</td>
+                            <td>
                                 <div class="flex gap-2">
-                                    <flux:button size="sm" icon="pencil-square" :href="route('actividades.edit', $actividad)">
-                                        Editar
-                                    </flux:button>
+                                    <flux:button size="sm" icon="pencil-square" :href="route('actividades.edit', $actividad)" title="Editar" />
 
                                     <form action="{{ route('actividades.destroy', $actividad) }}" method="POST"
                                           onsubmit="return confirm('¿Seguro que deseas eliminar esta actividad?')">
                                         @csrf
                                         @method('DELETE')
-                                        <flux:button size="sm" variant="danger" icon="trash" type="submit">
-                                            Eliminar
-                                        </flux:button>
+                                        <flux:button size="sm" variant="danger" icon="trash" type="submit" title="Eliminar" />
                                     </form>
                                 </div>
                             </td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="6" class="p-6 text-center text-zinc-500">No hay actividades registradas.</td>
-                        </tr>
-                    @endforelse
+                    @endforeach
                 </tbody>
             </table>
-        </div>
     </div>
 </x-layouts.app>

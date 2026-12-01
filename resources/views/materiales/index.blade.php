@@ -20,59 +20,46 @@
             </div>
         @endif
 
-        <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-700">
-            <table class="w-full text-left text-sm">
-                <thead class="bg-zinc-100 dark:bg-zinc-900">
+        <table id="t-materiales" class="data-table display text-sm" width="100%">
+                <thead>
                     <tr>
-                        <th class="p-3">Nombre</th>
-                        <th class="p-3">Unidad</th>
-                        <th class="p-3">Stock actual</th>
-                        <th class="p-3">Stock minimo</th>
-                        <th class="p-3">Estado</th>
-                        <th class="p-3">Acciones</th>
+                        <th>Nombre</th>
+                        <th>Unidad</th>
+                        <th>Stock actual</th>
+                        <th>Stock minimo</th>
+                        <th>Estado</th>
+                        <th class="no-exportar">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($materiales as $material)
-                        <tr class="border-t border-zinc-200 dark:border-zinc-700">
-                            <td class="p-3">
-                                <div class="font-medium">{{ $material->nombre_material }}</div>
-                                <div class="text-xs text-zinc-500">{{ $material->descripcion }}</div>
-                            </td>
-                            <td class="p-3">{{ $material->unidad_medida }}</td>
-                            <td class="p-3 {{ $material->stock_actual <= $material->stock_minimo ? 'font-bold text-red-600' : '' }}">
+                    @foreach ($materiales as $material)
+                        <tr>
+                            <td class="font-medium">{{ $material->nombre_material }}</td>
+                            <td>{{ $material->unidad_medida }}</td>
+                            <td class="{{ $material->stock_actual <= $material->stock_minimo ? 'font-bold text-red-500' : '' }}">
                                 {{ $material->stock_actual }}
                             </td>
-                            <td class="p-3">{{ $material->stock_minimo }}</td>
-                            <td class="p-3">
+                            <td>{{ $material->stock_minimo }}</td>
+                            <td>
                                 <flux:badge size="sm" :color="$material->estado == 'Activo' ? 'green' : 'zinc'">
                                     {{ $material->estado }}
                                 </flux:badge>
                             </td>
-                            <td class="p-3">
+                            <td>
                                 <div class="flex gap-2">
-                                    <flux:button size="sm" icon="pencil-square" :href="route('materiales.edit', $material)">
-                                        Editar
-                                    </flux:button>
+                                    <flux:button size="sm" icon="pencil-square" :href="route('materiales.edit', $material)" title="Editar" />
 
                                     <form action="{{ route('materiales.destroy', $material) }}" method="POST"
                                           onsubmit="return confirm('¿Seguro que deseas eliminar este material?')">
                                         @csrf
                                         @method('DELETE')
-                                        <flux:button size="sm" variant="danger" icon="trash" type="submit">
-                                            Eliminar
-                                        </flux:button>
+                                        <flux:button size="sm" variant="danger" icon="trash" type="submit" title="Eliminar" />
                                     </form>
                                 </div>
                             </td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="6" class="p-6 text-center text-zinc-500">No hay materiales registrados.</td>
-                        </tr>
-                    @endforelse
+                    @endforeach
                 </tbody>
             </table>
-        </div>
     </div>
 </x-layouts.app>
