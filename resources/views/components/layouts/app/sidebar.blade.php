@@ -11,6 +11,11 @@
                 <x-app-logo class="size-8" href="#"></x-app-logo>
             </a>
 
+                <flux:navlist variant="outline">
+                <flux:navlist.group heading="Dashboard" class="grid">
+                    <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>Panel Principal</flux:navlist.item>
+                </flux:navlist.group>
+
                 <flux:navlist.group heading="Modulo comercial" class="grid">
                     <div x-data="{ abierto: {{ request()->routeIs('clientes.*', 'categorias.*') ? 'true' : 'false' }} }">
                         <flux:navlist.item icon="clipboard-document-list" x-on:click="abierto = ! abierto" :current="request()->routeIs('clientes.*', 'categorias.*')">Gestion comercial</flux:navlist.item>
@@ -36,10 +41,16 @@
                         <flux:navlist.item icon="wrench-screwdriver" x-on:click="abierto = ! abierto" :current="request()->routeIs('ordenes.*', 'actividades.*')">Gestion de produccion</flux:navlist.item>
                         <div x-show="abierto" x-collapse class="ps-7">
                             <flux:navlist.item icon="clipboard-document-check" :href="route('ordenes.index')" :current="request()->routeIs('ordenes.*')" wire:navigate>Ordenes de produccion</flux:navlist.item>
-                            <flux:navlist.item icon="list-bullet" :href="route('actividades.index')" :current="request()->routeIs('actividades.*')" wire:navigate>Actividades</flux:navlist.item>
+                            <flux:navlist.item icon="list-bullet" :href="route('actividades.index')" :current="request()->routeIs('actividades.*')" wire:navigate>Actividades de producion</flux:navlist.item>
                         </div>
                     </div>
                 </flux:navlist.group>
+
+                <flux:navlist.group heading="Administracion" class="grid">
+                    <flux:navlist.item icon="shield-check" href="#">Administracion de usuarios</flux:navlist.item>
+                </flux:navlist.group>
+
+            </flux:navlist>
 
             <flux:spacer />
 
