@@ -11,21 +11,35 @@
                 <x-app-logo class="size-8" href="#"></x-app-logo>
             </a>
 
-            <flux:navlist variant="outline">
-                <flux:navlist.group heading="Dashboard" class="grid">
-                    <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>Panel Principal</flux:navlist.item>
-                </flux:navlist.group>
-
-                <flux:navlist.group heading="Modulo comerical" class="grid">
-                    <div x-data="{ abierto: {{ request()->routeIs('clientes.*') ? 'true' : 'false' }} }">
-                        <flux:navlist.item icon="clipboard-document-list" x-on:click="abierto = ! abierto" :current="request()->routeIs('clientes.*')">Gestion comercial</flux:navlist.item>
+                <flux:navlist.group heading="Modulo comercial" class="grid">
+                    <div x-data="{ abierto: {{ request()->routeIs('clientes.*', 'categorias.*') ? 'true' : 'false' }} }">
+                        <flux:navlist.item icon="clipboard-document-list" x-on:click="abierto = ! abierto" :current="request()->routeIs('clientes.*', 'categorias.*')">Gestion comercial</flux:navlist.item>
                         <div x-show="abierto" x-collapse class="ps-7">
                             <flux:navlist.item icon="user" :href="route('clientes.index')" :current="request()->routeIs('clientes.*')" wire:navigate>Clientes</flux:navlist.item>
+                            <flux:navlist.item icon="tag" :href="route('categorias.index')" :current="request()->routeIs('categorias.*')" wire:navigate>Categorias</flux:navlist.item>
                         </div>
                     </div>
                 </flux:navlist.group>
 
-            </flux:navlist>
+                <flux:navlist.group heading="Modulo de inventarios" class="grid">
+                    <div x-data="{ abierto: {{ request()->routeIs('materiales.*', 'movimientos.*') ? 'true' : 'false' }} }">
+                        <flux:navlist.item icon="cube" x-on:click="abierto = ! abierto" :current="request()->routeIs('materiales.*', 'movimientos.*')">Gestion de inventarios</flux:navlist.item>
+                        <div x-show="abierto" x-collapse class="ps-7">
+                            <flux:navlist.item icon="archive-box" :href="route('materiales.index')" :current="request()->routeIs('materiales.*')" wire:navigate>Materiales</flux:navlist.item>
+                            <flux:navlist.item icon="arrows-right-left" :href="route('movimientos.index')" :current="request()->routeIs('movimientos.*')" wire:navigate>Movimientos</flux:navlist.item>
+                        </div>
+                    </div>
+                </flux:navlist.group>
+
+                <flux:navlist.group heading="Modulo de produccion" class="grid">
+                    <div x-data="{ abierto: {{ request()->routeIs('ordenes.*', 'actividades.*') ? 'true' : 'false' }} }">
+                        <flux:navlist.item icon="wrench-screwdriver" x-on:click="abierto = ! abierto" :current="request()->routeIs('ordenes.*', 'actividades.*')">Gestion de produccion</flux:navlist.item>
+                        <div x-show="abierto" x-collapse class="ps-7">
+                            <flux:navlist.item icon="clipboard-document-check" :href="route('ordenes.index')" :current="request()->routeIs('ordenes.*')" wire:navigate>Ordenes de produccion</flux:navlist.item>
+                            <flux:navlist.item icon="list-bullet" :href="route('actividades.index')" :current="request()->routeIs('actividades.*')" wire:navigate>Actividades</flux:navlist.item>
+                        </div>
+                    </div>
+                </flux:navlist.group>
 
             <flux:spacer />
 
